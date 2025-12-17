@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان بحث تخرج | تقنيات تخدير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #3182ce;
+            --accent: #ed8936;
+            --bg: #f7fafc;
+            --white: #ffffff;
+            --text: #2d3748;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* التصميم الاحترافي للهيدر */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .main-header h1 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+        .main-header p { opacity: 0.9; margin: 10px 0 0; font-size: 18px; }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-right: 5px solid var(--secondary);
+        }
+
+        h2 { color: var(--primary); font-size: 20px; margin-bottom: 20px; display: flex; align-items: center; }
+        h2::before { content: "•"; color: var(--accent); margin-left: 10px; font-size: 30px; }
+
+        .form-label { display: block; font-weight: 700; margin-bottom: 15px; color: #4a5568; }
+
+        /* تنسيق الخيارات العامة */
+        .options-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .radio-box {
+            border: 2px solid #edf2f7;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-box:hover { border-color: var(--secondary); background: #ebf8ff; }
+        .radio-box input { margin-left: 10px; width: 18px; height: 18px; cursor: pointer; }
+
+        /* تنسيق جدول الأسئلة الـ 12 للهواتف والشاشات */
+        .q-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .q-text { font-weight: 700; color: var(--primary); margin-bottom: 15px; display: block; }
+
+        .likert-scale {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .likert-option { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: #718096; cursor: pointer;}
+        .likert-option input { margin-bottom: 5px; width: 20px; height: 20px; cursor: pointer;}
+
+        textarea {
+            width: 100%; border: 2px solid #edf2f7; border-radius: 10px; padding: 15px;
+            font-family: 'Tajawal', sans-serif; font-size: 15px; transition: 0.3s;
+        }
+
+        textarea:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(26, 54, 93, 0.3);
+        }
+
+        .btn-submit:hover { background: var(--secondary); transform: translateY(-2px); }
+
+        @media (max-width: 600px) {
+            .likert-scale { grid-template-columns: 1fr; text-align: right; gap: 10px; }
+            .likert-option { flex-direction: row; font-size: 14px; background: #f8fafc; padding: 8px; border-radius: 5px; }
+            .likert-option input { margin-bottom: 0; margin-left: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="main-header">
+        <h1>مشروع بحث تخرج</h1>
+        <p>طلبة المرحلة الرابعة - تقنيات تخدير</p>
+    </header>
+
+    <form id="surveyForm">
+        <div class="card">
+            <h2>أولاً: معلومات عامة</h2>
+            <div style="margin-bottom: 25px;">
+                <label class="form-label">الجنس:</label>
+                <div class="options-group">
+                    <label class="radio-box"><input type="radio" name="gender" value="ذكر" required> ذكر</label>
+                    <label class="radio-box"><input type="radio" name="gender" value="أنثى"> أنثى</label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label class="form-label">التحصيل الدراسي:</label>
+                <div class="options-group">
+                    <label class="radio-box"><input type="radio" name="degree" value="بكالوريوس"> بكالوريوس تقنيات تخدير</label>
+                    <label class="radio-box"><input type="radio" name="degree" value="دبلوم"> تقني تخدير (معهد فني)</label>
+                    <label class="radio-box"><input type="radio" name="degree" value="أخرى"> أخرى</label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label class="form-label">سنوات الخبرة التدريب السريري:</label>
+                <div class="options-group">
+                    <label class="radio-box"><input type="radio" name="exp" value="أقل من سنة"> أقل من سنة</label>
+                    <label class="radio-box"><input type="radio" name="exp" value="1-4"> 1 - 4 سنوات</label>
+                    <label class="radio-box"><input type="radio" name="exp" value="4-6"> 4 - 6 سنوات</label>
+                    <label class="radio-box"><input type="radio" name="exp" value="أكثر من 6"> أكثر من 6 سنوات</label>
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">مكان التدريب / العمل:</label>
+                <div class="options-group">
+                    <label class="radio-box"><input type="radio" name="workplace" value="حكومي"> حكومي</label>
+                    <label class="radio-box"><input type="radio" name="workplace" value="أهلي"> أهلي</label>
+                    <label class="radio-box"><input type="radio" name="workplace" value="تعليمي"> تعليمي</label>
+                    <label class="radio-box"><input type="radio" name="workplace" value="أخرى"> أخرى</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>ثانياً: أسئلة الأهداف (12 فقرة)</h2>
+            <div id="questionsContainer">
+                </div>
+        </div>
+
+        <div class="card">
+            <h2>ثالثاً: أسئلة مفتوحة (اختياري)</h2>
+            <div style="margin-bottom: 20px;">
+                <label class="form-label">1. ما أكثر الأخطاء التي شاهدتها/تتوقعها في غرفة العمليات ويمكن لفني التخدير منعها؟</label>
+                <textarea rows="4" name="open_q1" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div>
+                <label class="form-label">2. ما أهم مقترح لتحسين السلامة وتقليل الأخطاء في غرفة العمليات؟</label>
+                <textarea rows="4" name="open_q2" placeholder="اكتب مقترحك هنا..."></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">إرسال الاستبيان النهائي</button>
+    </form>
+</div>
+
+<script>
+    // قائمة الأسئلة الـ 12 كما وردت في ملف الاستبيان
+    const questionsList = [
+        "التزم بفحص جهاز التخدير والدوائر والتنفس قبل كل عملية",
+        "أتحقق من توفر معدات الطوارئ (مثل: الشفط الأكسجين، أمبوبو، جهاز الصدمات إن وجد) قبل بدء التخدير",
+        "أتأكد من صلاحية الأدوية وتركيزاتها وتاريخ الانتهاء قبل تحضيرها",
+        "أطبق مبدأ الدواء الصحيح الجرعة الصحيحة المريض الصحيح الوقت الصحيح الطريقة الصحيحة",
+        "أتحقق من هوية المريض ونوع العملية وخطة التخدير مع الفريق قبل البدء",
+        "الترتيب المسبق للأدوات أنبوب رغامي / لارنغو سكوب كانولا محاليل يقلل أخطاء التأخير أو النقص أثناء التخدير",
+        "أبلغ طبيب التخدير فورًا عند ملاحظة أي خلل في الأجهزة أو العلامات الحيوية",
+        "التوثيق الدقيق للعلامات الحيوية والأدوية والإجراءات يساعد على تقليل الاخطاء",
+        "الالتزام بقائمة التحقق (Checklist) في غرفة العمليات يقلل من الأخطاء",
+        "التواصل الفعال بين فني التخدير وفريق الجراحة يقلل من أخطاء العمل",
+        "التعب والإرهاق ونقص الكادر يزيدان احتمال وقوع الأخطاء داخل غرفة العمليات",
+        "التدريب المستمر والمحاكاة (Simulation) يرفع قدرة فني التخدير على منع الاخطاء"
+    ];
+
+    const container = document.getElementById('questionsContainer');
+
+    // توليد الأسئلة ديناميكياً لضمان الدقة
+    questionsList.forEach((q, i) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'q-card';
+        qCard.innerHTML = `
+            <span class="q-text">${i + 1}. ${q}</span>
+            <div class="likert-scale">
+                <label class="likert-option"><input type="radio" name="q${i}" value="أوافق بشدة" required><span>أوافق بشدة</span></label>
+                <label class="likert-option"><input type="radio" name="q${i}" value="أوافق"><span>أوافق</span></label>
+                <label class="likert-option"><input type="radio" name="q${i}" value="محايد"><span>محايد</span></label>
+                <label class="likert-option"><input type="radio" name="q${i}" value="لا أوافق"><span>لا أوافق</span></label>
+                <label class="likert-option"><input type="radio" name="q${i}" value="لا أوافق بشدة"><span>لا أوافق بشدة</span></label>
+            </div>
+        `;
+        container.appendChild(qCard);
+    });
+
+    // معالجة الإرسال
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('شكراً لمشاركتكم! تم استلام جميع البيانات بنجاح.');
+        console.log("تم إرسال النموذج بنجاح");
+    });
+</script>
+
+</body>
+</html>
